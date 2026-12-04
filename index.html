@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Memahami Assetrix — Panduan Bahasa Sederhana dari Seorang Peserta tentang Protokol Ini</title>
+<meta name="description" content="Panduan independen dari peserta Early Birds tentang Assetrix: posisi dan token ASTRX, harga mint yang naik, koridor harga, penebusan yang netral, perlindungan dukungan, dan pemungutan suara dengan membakar token.">
+<style>
+  :root{
+    --ink:#17202b; --muted:#5a6a7a; --paper:#fbfaf7; --card:#ffffff;
+    --navy:#1e2a5a; --gold:#c9a227; --gold-dark:#a88620; --line:#e3e0d5;
+    --soft:#f3efe4; --radius:16px;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  body{font-family:Georgia,'Times New Roman',serif; color:var(--ink); background:var(--paper); line-height:1.65;}
+  .sans{font-family:-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;}
+  a{color:var(--navy); text-decoration:underline; text-underline-offset:3px;}
+  a:hover{color:var(--gold-dark);}
+  .wrap{max-width:880px; margin:0 auto; padding:0 20px;}
+  /* Disclosure strip */
+  .disclosure{background:var(--navy); color:#f5f1e6; padding:14px 0; font-size:.92rem;}
+  .disclosure strong{color:var(--gold);}
+  .disclosure a{color:#ffe9a8;}
+  /* Banner */
+  .banner{display:block; margin:28px auto 0; max-width:880px; border-radius:var(--radius); overflow:hidden; box-shadow:0 10px 30px rgba(30,42,90,.18); line-height:0;}
+  .banner svg{width:100%; height:auto; display:block;}
+  /* Header */
+  header{padding:38px 0 8px; text-align:left;}
+  h1{font-size:2.35rem; line-height:1.15; color:var(--navy); letter-spacing:-.01em;}
+  h1 .accent{color:var(--gold-dark);}
+  .lede{font-size:1.16rem; color:var(--muted); margin-top:14px; max-width:46rem;}
+  .tagline{display:inline-block; margin-top:18px; background:var(--soft); border:1px solid var(--line); border-radius:999px; padding:5px 14px; font-size:.85rem; color:var(--navy);}
+  /* Sections */
+  section{background:var(--card); border:1px solid var(--line); border-radius:var(--radius); padding:28px 30px; margin:22px 0; box-shadow:0 2px 10px rgba(23,32,43,.04);}
+  section h2{font-size:1.45rem; color:var(--navy); margin-bottom:6px; line-height:1.25;}
+  section h2 .num{color:var(--gold); font-size:1rem; letter-spacing:.12em; display:block; text-transform:uppercase; margin-bottom:4px;}
+  section p{margin:10px 0;}
+  section ul{margin:10px 0 10px 22px;}
+  section li{margin:6px 0;}
+  .keybox{background:var(--soft); border-left:4px solid var(--gold); border-radius:0 10px 10px 0; padding:14px 18px; margin:16px 0; font-size:.98rem;}
+  .twocol{display:grid; grid-template-columns:1fr 1fr; gap:16px; margin:14px 0;}
+  .mini{background:var(--paper); border:1px solid var(--line); border-radius:12px; padding:16px 18px;}
+  .mini h3{font-size:1.05rem; color:var(--navy); margin-bottom:6px;}
+  .mini p{font-size:.96rem; margin:4px 0;}
+  /* Corridor diagram */
+  .corridor{margin:18px 0; border:1px solid var(--line); border-radius:12px; padding:18px; background:linear-gradient(180deg,#fdf6dd 0%,#ffffff 50%,#eef3fb 100%);}
+  .corridor .row{display:flex; justify-content:space-between; align-items:baseline; padding:8px 4px; border-bottom:1px dashed var(--line);}
+  .corridor .row:last-child{border-bottom:none;}
+  .corridor .lbl{font-weight:bold; color:var(--navy);}
+  .corridor .note{color:var(--muted); font-size:.88rem; text-align:right; max-width:55%;}
+  /* Footer */
+  footer{padding:26px 0 46px; color:var(--muted); font-size:.92rem;}
+  footer .official{background:var(--card); border:1px solid var(--line); border-radius:var(--radius); padding:20px 24px; margin-bottom:18px;}
+  footer a{word-break:break-all;}
+  @media (max-width:640px){
+    h1{font-size:1.8rem;}
+    section{padding:22px 18px;}
+    .twocol{grid-template-columns:1fr;}
+    .corridor .note{max-width:48%;}
+  }
+</style>
+</head>
+<body>
+
+<div class="disclosure sans">
+  <div class="wrap">
+    <strong>Situs independen milik peserta — bukan situs resmi.</strong>
+    Halaman ini ditulis oleh seorang peserta program Assetrix Early Birds untuk menjelaskan protokol ini dengan bahasa yang sederhana. Halaman ini tidak dikelola oleh tim Assetrix dan bukan situs web resmi proyek tersebut. Situs resminya adalah
+    <a href="https://assetrix.org" rel="sponsored nofollow">assetrix.org</a> — selalu periksa dokumen di sana sebelum mengandalkan apa pun yang tertulis di sini.
+  </div>
+</div>
+
+<div class="wrap">
+
+  <!-- Original banner graphic by the author of this site, linking to the official site -->
+  <a class="banner" href="https://assetrix.org" rel="sponsored nofollow" aria-label="Assetrix — situs resmi">
+    <svg viewBox="0 0 880 220" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Spanduk orisinal: tangga ratchet satu arah yang naik selangkah demi selangkah, berlabel Assetrix — biaya masuk hanya naik">
+      <rect width="880" height="220" fill="#1e2a5a"/>
+      <rect width="880" height="220" fill="url(#bgfade)"/>
+      <defs>
+        <linearGradient id="bgfade" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#26377a"/><stop offset="1" stop-color="#131c3f"/>
+        </linearGradient>
+        <linearGradient id="goldstep" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#e3c766"/><stop offset="1" stop-color="#c9a227"/>
+        </linearGradient>
+      </defs>
+      <!-- ratchet steps: each step higher, never descending -->
+      <g fill="url(#goldstep)">
+        <rect x="470" y="168" width="52" height="52"/>
+        <rect x="522" y="142" width="52" height="78"/>
+        <rect x="574" y="116" width="52" height="104"/>
+        <rect x="626" y="92"  width="52" height="128"/>
+        <rect x="678" y="70"  width="52" height="150"/>
+        <rect x="730" y="50"  width="52" height="170"/>
+        <rect x="782" y="34"  width="52" height="186"/>
+      </g>
+      <!-- ratchet wheel -->
+      <g transform="translate(408,58)">
+        <circle cx="0" cy="0" r="17" fill="none" stroke="#c9a227" stroke-width="5"/>
+        <path d="M-17 0 L-26 -9 M0 -17 L0 -28 M17 0 L26 -9" stroke="#c9a227" stroke-width="5" stroke-linecap="round"/>
+        <circle cx="0" cy="0" r="5" fill="#c9a227"/>
+      </g>
+      <!-- rising arrow along the steps -->
+      <path d="M452 176 L812 30" stroke="#f5f1e6" stroke-width="3" stroke-dasharray="7 7" fill="none"/>
+      <path d="M812 30 l-20 2 l10 16 z" fill="#f5f1e6"/>
+      <text x="48" y="92" font-family="Georgia, serif" font-size="46" fill="#ffffff" font-weight="bold">Assetrix</text>
+      <text x="50" y="128" font-family="Georgia, serif" font-size="21" fill="#e3c766">Biaya masuk hanya naik.</text>
+      <text x="50" y="160" font-family="Arial, sans-serif" font-size="14" fill="#c8cede">Sebuah ratchet, dijelaskan oleh peserta — assetrix.org adalah situs resmi</text>
+      <text x="470" y="205" font-family="Arial, sans-serif" font-size="11" fill="#8fa0c8">harga mint, ditetapkan oleh kontrak — bukan harga pasar</text>
+    </svg>
+  </a>
+
+  <header>
+    <h1>Assetrix, dijelaskan perlahan: <span class="accent">sebuah posisi, sebuah token, dan sebuah harga yang bukan harga seperti yang Anda kira</span></h1>
+    <p class="lede">Kebanyakan penjelasan tentang Assetrix sudah keliru sejak kalimat pertama, karena protokol ini memiliki dua harga yang berbeda dan orang-orang menggabungkan keduanya menjadi satu. Halaman ini memisahkan keduanya dengan tegas, lalu menelusuri segelintir mekanisme yang benar-benar menjalankan sistem ini: posisi, koridor, penebusan yang netral, perlindungan dukungan, dan pemungutan suara dengan membakar token.</p>
+    <span class="tagline sans">#AssetrixEarlyBirds · Penjelasan independen dari peserta Early Birds</span>
+  </header>
+
+  <section>
+    <h2><span class="num">Pertama, statusnya secara jujur</span>Apa yang sudah ada hari ini, dan apa yang belum ada</h2>
+    <p>Assetrix adalah protokol non-kustodial yang sedang dibangun untuk Arbitrum One, jaringan lapis-2 (layer-2) Ethereum. Tokennya bernama ASTRX. Menurut halaman status proyek itu sendiri, kontraknya sudah ditulis dan diuji, dan saat ini berjalan di jaringan uji Arbitrum Sepolia, tempat siapa pun dapat mencobanya dengan koin uji gratis yang tidak bernilai apa pun. Belum ada apa pun yang diterapkan di jaringan utama: saat ini belum ada alamat kontrak di jaringan utama, belum ada token yang tersedia di mana pun, dan belum ada tanggal penerapan yang diumumkan — aturan Early Birds menyebutkan penerapan direncanakan paling lambat 1 Maret 2027 dan menekankan bahwa itu adalah target, bukan komitmen. Karena itu, apa pun yang mengaku menjual ASTRX kepada Anda hari ini bukanlah protokol ini. Yang dapat dipelajari sekarang adalah rancangannya, dan rancangan itu cukup tidak biasa sehingga layak dipelajari dengan saksama.</p>
+  </section>
+
+  <section>
+    <h2><span class="num">Mekanisme satu</span>Posisi bukanlah token</h2>
+    <p>Pembedaan yang paling berguna dalam Assetrix adalah bahwa modal dapat berada di dalam protokol dalam dua keadaan yang berbeda, dan keduanya berperilaku hampir berlawanan. Ketika Anda menyetorkan jaminan — saat peluncuran, stablecoin dolar seperti USDT, USDC, dan DAI — Anda pertama-tama menerima sebuah <strong>posisi</strong>. Posisi adalah token non-fungible (NFT) yang mencatat setoran Anda sendiri, yang disimpan di dalam kontrak dalam mata uang yang Anda bawa. Posisi sama sekali tidak memiliki harga pasar: setoran itu ya apa adanya. Anda dapat mengambil kembali posisi tersebut senilai nominalnya, secara utuh, kapan saja, dan dokumen-dokumennya menyatakan bahwa tidak ada biaya yang dapat dikenakan atas penebusan itu, selamanya — aturan tersebut ditempatkan di luar jangkauan pemungutan suara apa pun. Dalam kerangka proyek itu sendiri, posisi adalah instrumen untuk menyimpan modal tanpa risiko pasar; biaya sesungguhnya hanyalah bahwa uang Anda sedang terpakai selama berada di sana.</p>
+    <p>Keadaan kedua muncul ketika sebuah posisi <strong>ditutup</strong>. Penutupan mengubah posisi menjadi token ASTRX yang dapat dipindahtangankan, yang didukung bukan oleh setoran Anda secara pribadi, melainkan oleh bagian proporsional dari kumpulan jaminan bersama yang telah dibentuk oleh semua posisi yang ditutup. Sejak saat itu Anda memegang sesuatu yang berbeda: token dapat dibelanjakan, dikirim, dan diperdagangkan, dan harganya ditentukan oleh pasar, sehingga harga tersebut dapat turun. Protokolnya sama, jaminan di bawahnya sama — tetapi posisi adalah klaim atas setoran Anda sendiri senilai nominal, sedangkan token adalah klaim atas kumpulan bersama senilai apa pun yang menurut pasar layak untuk klaim tersebut. Mencampuradukkan keduanya adalah awal dari kebanyakan kesalahpahaman tentang Assetrix.</p>
+  </section>
+
+  <section>
+    <h2><span class="num">Mekanisme dua</span>Dua harga: harga mint bukanlah harga pasar</h2>
+    <p>Inilah kalimat yang diulang proyek ini di hampir setiap dokumen, karena hampir setiap kekeliruan tentangnya berawal dari sini: <strong>protokol menetapkan harga mint; pasar menetapkan harga pasar.</strong> Harga mint — dokumen-dokumen menyebutnya <em>biaya masuk</em> (cost of entry) — adalah harga yang dipakai kontrak itu sendiri untuk menciptakan token baru bagi seseorang yang menyetorkan jaminan. Angka itu tertulis dalam aturan kontrak dan hanya bergerak ke satu arah: naik. Harga pasar, sebaliknya, adalah harga apa pun yang disepakati pembeli dan penjual ketika ASTRX berpindah tangan antarorang. Protokol tidak menetapkannya, tidak menargetkannya, dan tidak menjanjikan apa pun tentangnya. Harga pasar dapat turun.</p>
+    <p>Jadi, ketika Assetrix menyebut kelas asetnya sebagai <strong>ratchet</strong> — roda yang berputar ke satu arah dan tidak dapat tergelincir mundur — kata itu hanya menggambarkan harga mint, tidak pernah harga yang akan Anda lihat di layar bursa. Harga mint yang naik berarti masuk ke protokol melalui kontrak menjadi semakin mahal secara bertahap. Itu tidak berarti token milik pemegang menjadi semakin berharga secara bertahap, dan proyek ini luar biasa terus terang mengenai hal tersebut: dokumen-dokumennya mencantumkan “tanpa imbal hasil, tanpa pembelian kembali, tanpa janji tentang harga pasar” di antara hal-hal yang tidak dilakukan protokol. Siapa pun yang merangkum Assetrix sebagai “koin yang hanya naik” telah menggabungkan kedua harga itu dan sampai pada klaim yang justru ditolak oleh proyek itu sendiri.</p>
+    <div class="keybox sans"><strong>Pisahkan keduanya:</strong> harga mint = harga yang dikenakan kontrak untuk menciptakan token baru (ditetapkan oleh kode, hanya naik). Harga pasar = harga yang dibayar orang satu sama lain untuk token yang sudah ada (ditetapkan oleh pasar, dapat turun). Setiap bagian di bawah ini bergantung pada perbedaan tersebut.</div>
+  </section>
+
+  <section>
+    <h2><span class="num">Mekanisme tiga</span>Bagaimana harga mint naik: mula-mula kurva, lalu waktu</h2>
+    <p>Kenaikan biaya masuk terjadi dalam dua fase. Pada <strong>Fase 1</strong>, kenaikan itu mengikuti kurva yang diterbitkan sebelumnya, yang digerakkan oleh satu angka: berapa banyak token yang pernah diciptakan. Kurva itu dimulai dari $0,001 untuk token pertama dan mencapai batas tertinggi $200 pada token ke-seratus juta, melalui sepuluh tahap. Dua hal penting perlu diperhatikan. Pertama, penghitung menghitung setiap token yang pernah diciptakan dan tidak pernah dikurangi oleh penebusan, sehingga orang yang keluar tidak dapat membuat biaya masuk menjadi lebih murah bagi orang yang datang belakangan. Kedua, Fase 1 tidak harus berjalan sampai akhir kurva: setelah tahap ketiga selesai, para pemegang dapat memberikan suara dalam siklus mana pun untuk mengakhiri Fase 1 lebih awal dan melanjutkan ke fase berikutnya.</p>
+    <p>Pada <strong>Fase 2</strong>, harga mint berhenti bergantung pada penerbitan dan mulai bergantung pada waktu, tumbuh secara terus-menerus pada laju tahunan yang dipilih dari tangga tetap berisi sembilan anak tangga: 5,6, 9, 14,5, 23,6, 38,2, 50, 61,8, 100, dan 161,8 persen per tahun. Para pemegang dapat mengarahkan laju itu melalui pemungutan suara, atau menyerahkannya pada aturan otomatis di dalam kontrak — sang “regulator” — yang memantau aliran masuk jaminan ke posisi-posisi baru dan menelusuri tangga tersebut untuk mencari laju yang membuat aliran masuk kembali berjalan. Kedua angka utama itu, $200 dan 161,8 persen, adalah batas tertinggi seberapa mahal biaya masuk dapat menjadi. Keduanya bukan imbal hasil (return), bukan hasil (yield), dan bukan perkiraan tentang apa yang akan diterima oleh pemegang mana pun. Dengan kata lain secara tegas: harga mint yang naik bukanlah keuntungan.</p>
+  </section>
+
+  <section>
+    <h2><span class="num">Mekanisme empat</span>Koridor: dukungan di bawah, biaya masuk di atas</h2>
+    <p>Jika protokol tidak menetapkan harga pasar dan juga tidak membiarkannya melayang sepenuhnya bebas, lalu apa yang sebenarnya dilakukannya? Protokol menetapkan dua batas yang di antaranya harga pasar biasanya berada — sebuah koridor. Bayangkan sebuah ruangan yang lantai dan langit-langitnya sama-sama bergerak, perlahan, ke arah naik yang sama, sementara harga pasar bebas berkeliaran ke mana pun di dalam ruangan itu.</p>
+    <div class="corridor sans" aria-label="Diagram koridor harga">
+      <div class="row"><span class="lbl">Langit-langit — biaya masuk (harga mint)</span><span class="note">Ditetapkan oleh kontrak. Hanya naik. Di atasnya, mencetak token baru lebih murah daripada membeli token, sehingga arbitrase menarik harga kembali.</span></div>
+      <div class="row"><span class="lbl">Tengah — harga pasar</span><span class="note">Ditetapkan oleh pembeli dan penjual. Bebas di dalam koridor. Dapat berada dekat langit-langit, dapat pula turun menuju lantai.</span></div>
+      <div class="row"><span class="lbl">Lantai — dukungan per token</span><span class="note">Bagian proporsional setiap token dari cadangan. Di bawahnya, menebus token lebih baik daripada menjualnya, sehingga arbitrase mendorong harga naik kembali.</span></div>
+    </div>
+    <p>Tidak ada petugas resmi yang menegakkan koridor ini. Koridor itu dipertahankan oleh arbitrase — oleh siapa pun yang pertama kali menyadari bahwa mencetak lebih murah daripada membeli, atau bahwa menebus membayar lebih banyak daripada menjual. Di dalam koridor, protokol dengan sengaja tidak melakukan apa pun sama sekali. Pengekangan diri itulah inti jujur dari rancangan ini: kontrak menaikkan langit-langit dan mempertahankan lantai, dan segala sesuatu di antara kedua garis itu adalah milik pasar, termasuk kemungkinan kerugian bagi siapa pun yang memegang token alih-alih posisi.</p>
+  </section>
+
+  <section>
+    <h2><span class="num">Mekanisme lima</span>Penebusan bersifat netral — keluar tidak merugikan mereka yang bertahan</h2>
+    <p>Dalam banyak sistem kumpulan bersama, gelombang keluar justru adalah hal yang menghancurkan orang-orang yang bertahan: mereka yang keluar lebih dulu mengambil lebih dari bagiannya, dan yang terakhir menanggung kerugiannya. Assetrix dibangun agar kegagalan khusus ini tidak dapat terjadi melalui penebusan itu sendiri. Ketika seorang pemegang menebus token, ia menerima tepat bagian proporsionalnya dari cadangan — tidak lebih, tidak kurang. Kumpulannya menjadi lebih kecil, tetapi dukungan di balik setiap token yang tersisa tidak berubah, karena token dan bagian jaminannya keluar bersama-sama. Dokumen-dokumen menggambarkan kontrak ini sebagai netral terhadap penebusan: kontrak tidak memiliki keberpihakan antara pemegang yang bertahan dan pemegang yang pergi, dan pintu keluar terbuka setiap saat, dalam keadaan apa pun.</p>
+    <p>Penebusan tidak sepenuhnya tanpa gesekan, dan gesekan itu disengaja. Ada biaya penebusan yang berlaku dan tetap berada di dalam cadangan, dan biaya itu dikalikan seiring dukungan turun semakin jauh di bawah nilai maksimum historisnya — dengan faktor 1 dibagi (1 dikurangi penurunan/drawdown), yang bernilai 1 ketika tidak ada penurunan, sekitar 1,618 pada penurunan 38,2 persen, dan sekitar 2,618 pada penurunan 61,8 persen. Karena pengali itu naik secara terus-menerus dan bukan bertahap, tidak pernah ada momen tepi-tebing (cliff-edge) ketika tiba-tiba menguntungkan untuk bergegas menuju pintu keluar mendahului semua orang. Dan seiring dukungan pulih, pengali itu turun kembali menjadi satu dengan sendirinya.</p>
+  </section>
+
+  <section>
+    <h2><span class="num">Mekanisme enam</span>Apa yang mempertahankan lantai — dan satu hal yang tidak mempertahankannya</h2>
+    <p>Lantai koridor, yaitu dukungan per token, dipertahankan oleh tumpukan mekanisme yang semuanya mendorong ke arah yang sama. Para pemegang menetapkan <strong>tingkat perlindungan</strong>: dukungan tidak boleh turun lebih dari bagian tertentu dari nilai maksimum historisnya — secara bawaan, penurunan paling banyak 61,8 persen, yang dapat diperketat oleh para pemegang melalui pemungutan suara menjadi 50, 38,2, atau 23,6 persen. Sebuah penutupan yang akan mengencerkan kumpulan boleh menggunakan paling banyak 38,2 persen dari sisa ruang gerak (headroom) di atas ambang tersebut, sehingga setiap pengenceran lebih kecil daripada pengenceran sebelumnya dan ambangnya didekati tetapi, menurut konstruksinya, tidak dilampaui. Sementara itu, beberapa aliran menambahkan jaminan tanpa menambahkan klaim atasnya: biaya transfer dan biaya penebusan tetap berada di dalam kumpulan, biaya pengenceran ditahan pada penutupan yang akan menurunkan dukungan, setoran dalam mata uang yang bergejolak membayar selisih harga (spread) ditambah biaya tambahan ketika mata uang tersebut sudah membentuk bagian besar dari cadangan, dan setiap pembulatan dalam setiap operasi dilakukan demi keuntungan cadangan. Saluran pertumbuhan utama berjalan ke arah sebaliknya, melalui keberhasilan dan bukan pertahanan: ketika sebuah posisi yang diciptakan pada harga mint yang tinggi ditutup, jaminannya masuk ke kumpulan di atas dukungan saat ini, dan dukungan setiap pemegang pun naik. Penutupan semacam itu tidak pernah dikenakan biaya.</p>
+    <p>Lalu tibalah batasnya, dan proyek menyatakan batas itu di halaman yang sama dengan pertahanannya, yang lebih jarang daripada seharusnya di industri ini. Tidak satu pun dari mekanisme ini melindungi dari penurunan harga jaminan itu sendiri. Dukungannya bersifat eksogen — terdiri atas aset-aset eksternal, bukan token protokol itu sendiri — dan justru itulah sebabnya cadangan tidak dapat menghancurkan dirinya sendiri sebagaimana rancangan algoritmik dapat melakukannya. Namun jika sebagian cadangan adalah aset yang bergejolak dan aset itu turun harganya, lantai ikut turun bersamanya. Dengan jaminan stablecoin, tingkat perlindungan berlaku persis seperti tertulis; dengan jaminan yang bergejolak, perlindungan itu melemah. Spread dan biaya tambahan melunakkan hal itu; keduanya tidak menghilangkannya.</p>
+  </section>
+
+  <section>
+    <h2><span class="num">Mekanisme tujuh</span>Tata kelola: Anda memberikan suara dengan membakar token</h2>
+    <p>Siapa yang menentukan angka-angka di atas? Bukan perusahaan, dan bukan administrator yang memegang dasbor. Parameter-parameter yang diatur — biaya-biaya, kedalaman perlindungan dukungan, metode pengembalian jaminan saat penebusan, mata uang jaminan mana yang diterima, ditangguhkan, atau dipindahkan, seberapa cepat biaya masuk naik pada Fase 2, apakah laju itu ditetapkan secara otomatis atau manual, dan kapan Fase 1 berakhir — diputuskan oleh para pemegang, dan suara diberikan dengan cara yang luar biasa mahal: <strong>dengan membakar token</strong>. Token yang dibakar meninggalkan pasokan selamanya, sementara jaminan yang mendukungnya tetap berada di kumpulan bersama untuk semua orang yang bertahan. Memberikan suara karena itu secara harfiah berarti menyerahkan sesuatu, dan sebagai efek sampingnya sedikit menaikkan dukungan semua token yang tidak dibakar. Menurut halaman utama proyek, menutup posisi di atas lantai juga memberi pemegang kredit suara tambahan.</p>
+    <p>Sama pentingnya adalah daftar hal-hal yang tidak dapat diubah oleh suara maupun peran apa pun. Tidak seorang pun dapat mengubah rumus harga mint atau tangga laju pertumbuhan, menulis ulang aturan tentang bagaimana dukungan bertambah dan dibagikan, memperkenalkan biaya atas penebusan posisi, menerima mata uang jaminan yang bertentangan dengan hasil pemungutan suara, atau menghentikan maupun menunda pengembalian dana kepada peserta. Dan setelah diterapkan di Arbitrum One, kontrak digambarkan sebagai tidak dapat diubah (immutable), tanpa jalur peningkatan. Tata kelola di Assetrix karena itu sengaja dibuat sempit: para pemegang mengarahkan sekumpulan tombol yang terdefinisi, dan dinding ruangan tempat tombol-tombol itu berada tidak dapat dipindahkan oleh siapa pun.</p>
+  </section>
+
+  <section>
+    <h2><span class="num">Jadi, untuk apa ini?</span>Pelengkap bagi stablecoin, bukan sebuah janji</h2>
+    <p>Satukan mekanisme-mekanisme itu dan bentuk yang dimaksudkan menjadi jelas. Stablecoin mempertahankan nilai nominalnya dan secara diam-diam kehilangan daya beli mengikuti mata uang yang dilacaknya. Assetrix dirancang sebagai pelengkap bagi hal itu: posisi menawarkan cara untuk menyimpan jaminan di dalam kontrak dan mengambilnya kembali secara utuh, sedangkan token menawarkan klaim yang dapat dipindahtangankan atas kumpulan bersama yang harga masuknya meratchet (bergerak satu arah) ke atas dan yang lantainya dipertahankan secara aktif. Apakah kombinasi itu pada akhirnya berguna untuk pembayaran, untuk menabung, atau untuk keduanya tidak sama sekali, adalah pertanyaan empiris yang hendak dijajaki oleh jaringan uji. Yang dapat dikatakan hari ini, dari dokumen-dokumen saja, lebih sempit dan lebih kokoh: angka yang naik dalam protokol ini adalah harga masuk, bukan pendapatan; protokol tidak membayar imbal hasil dan tidak menjanjikan harga pasar; dan rekayasa paling menariknya diarahkan pada tujuan yang sederhana dan dapat diperiksa — memastikan bahwa orang yang keluar tidak dapat, dengan keluar, membuat orang yang bertahan menjadi lebih miskin.</p>
+    <p>Jika Anda membaca satu hal setelah halaman ini, bacalah sumber-sumber utamanya. Penjelasan ini adalah ringkasan dari seorang peserta, yang ditulis untuk program Early Birds, dan di mana pun penjelasan ini dan dokumen resmi berbeda, dokumenlah yang benar dan halaman inilah yang keliru.</p>
+  </section>
+
+  <footer>
+    <div class="official sans">
+      <strong>Sumber resmi — periksa semuanya di sini:</strong><br>
+      Situs resmi: <a href="https://assetrix.org" rel="sponsored nofollow">assetrix.org</a><br>
+      Apa itu protokol ini: <a href="https://assetrix.org/protocol/" rel="sponsored nofollow">assetrix.org/protocol/</a> ·
+      Posisi dan token: <a href="https://assetrix.org/position-and-token/" rel="sponsored nofollow">assetrix.org/position-and-token/</a> ·
+      Koridor harga: <a href="https://assetrix.org/price-corridor/" rel="sponsored nofollow">assetrix.org/price-corridor/</a> ·
+      Bagaimana biaya masuk naik: <a href="https://assetrix.org/cost-of-entry/" rel="sponsored nofollow">assetrix.org/cost-of-entry/</a> ·
+      Perlindungan dukungan: <a href="https://assetrix.org/backing-protection/" rel="sponsored nofollow">assetrix.org/backing-protection/</a> ·
+      Tata kelola: <a href="https://assetrix.org/governance/" rel="sponsored nofollow">assetrix.org/governance/</a> ·
+      Apa yang tidak dilakukan protokol: <a href="https://assetrix.org/what-it-does-not-do/" rel="sponsored nofollow">assetrix.org/what-it-does-not-do/</a> ·
+      Status: <a href="https://assetrix.org/status/" rel="sponsored nofollow">assetrix.org/status/</a> ·
+      Aturan Early Birds: <a href="https://assetrix.org/early-birds/" rel="sponsored nofollow">assetrix.org/early-birds/</a>
+    </div>
+    <p class="sans">Ini adalah situs independen milik peserta program Assetrix Early Birds. Situs ini <strong>bukan</strong> situs resmi Assetrix; situs resminya adalah <a href="https://assetrix.org" rel="sponsored nofollow">assetrix.org</a>. Halaman ini tidak memuat alamat dompet apa pun dan tidak memuat permintaan koneksi dompet dalam bentuk apa pun. Halaman ini adalah penjelasan atas dokumen-dokumen yang diterbitkan, bukan nasihat keuangan, dan tidak memberikan rekomendasi apa pun tentang membeli, menjual, atau memegang apa pun. #AssetrixEarlyBirds</p>
+  </footer>
+
+</div>
+</body>
+</html>
